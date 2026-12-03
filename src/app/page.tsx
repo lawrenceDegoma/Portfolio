@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { MotionConfig } from "framer-motion";
 import Hero from "@/components/Hero";
+import Footer from "@/components/Footer";
 
 const Navbar = dynamic(() => import("@/components/Navbar"));
 const About = dynamic(() => import("@/components/About"), {
@@ -21,14 +22,21 @@ const Contact = dynamic(() => import("@/components/Contact"), {
 export default function Home() {
 	return (
 		<MotionConfig reducedMotion="user">
-			<main className="bg-[#0c0c0c] min-h-screen">
-				<Navbar />
+			<a
+				href="#main"
+				className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-accent focus:px-4 focus:py-3 focus:font-mono focus:text-xs focus:text-bg"
+			>
+				Skip to content
+			</a>
+			<Navbar />
+			<main id="main" tabIndex={-1} className="min-h-screen bg-bg outline-none">
 				<Hero />
 				<About />
 				<Projects />
 				<Life />
 				<Contact />
 			</main>
+			<Footer />
 		</MotionConfig>
 	);
 }

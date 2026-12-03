@@ -1,116 +1,80 @@
 @import "tailwindcss";
 
-:root {
-  --background: #0c0c0c;
-  --foreground: #f5f5f5;
-  --accent: #ea580c;
-  --accent-light: #f97316;
-}
+/* Ice Telemetry palette. Defined in @theme so each token is both a CSS
+   variable (e.g. var(--color-accent)) and a Tailwind utility
+   (bg-panel, text-muted, border-border-strong, text-accent-2, ...). */
+@theme {
+  --color-bg-deep: #04070c; /* footer, image wells */
+  --color-bg: #080d15;
+  --color-panel: #0e1521;
+  --color-border: #22324a; /* decorative edges only */
+  --color-border-strong: #52688a; /* interactive edges, >= 3:1 */
+  --color-text: #eef5ff; /* headings */
+  --color-body: #c5d3e6; /* paragraphs */
+  --color-muted: #8fa2bd; /* labels, meta */
+  --color-accent: #6cc7ff;
+  --color-accent-2: #ffc857; /* gold: use sparingly */
 
-* {
-  box-sizing: border-box;
+  /* The next/font variables are set on <html>, so they resolve here. */
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html {
   scroll-behavior: smooth;
+  background: var(--color-bg);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-space-grotesk), system-ui, sans-serif;
-  overflow-x: hidden;
+  background: var(--color-bg);
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  overflow-x: clip;
 }
 
-@keyframes gradient-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+/* Clear the sticky nav when jumping to a section */
+section[id] {
+  scroll-margin-top: 4rem;
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-16px); }
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
 }
 
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(234, 88, 12, 0.25); }
-  50% { box-shadow: 0 0 60px rgba(234, 88, 12, 0.55), 0 0 100px rgba(249, 115, 22, 0.3); }
-}
-
-@keyframes scan-line {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(100vh); }
-}
-
-@keyframes bob {
-  0%, 100% { transform: translateY(-5px); }
-  50% { transform: translateY(5px); }
-}
-
-.animate-float { animation: float 6s ease-in-out infinite; }
-
-/* Registered as a utility so it works with variants (e.g. md:animate-bob) */
-@utility animate-bob {
-  animation: bob 3.5s ease-in-out infinite;
-}
-.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
-.animate-gradient {
-  background-size: 300% 300%;
-  animation: gradient-shift 6s ease infinite;
-}
-
-.glass {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-@supports (backdrop-filter: blur(1px)) {
-  .glass {
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+/* Visible accent focus ring everywhere. In the base layer so a utility
+   (e.g. outline-none on a stretched-link button) can still override it. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
 }
 
-.glass-strong {
-  background: rgba(15, 15, 15, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+/* Status dot: a soft ring that pulses out from the dot */
+@keyframes status-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(255 200 87 / 0.55); }
+  70%, 100% { box-shadow: 0 0 0 6px rgb(255 200 87 / 0); }
 }
 
-@supports (backdrop-filter: blur(1px)) {
-  .glass-strong {
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-  }
+@utility animate-status-pulse {
+  animation: status-pulse 2.4s ease-out infinite;
 }
 
-.text-gradient {
-  background: linear-gradient(135deg, #f97316, #ea580c);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* Tick-mark ruler under the hero: minor tick every 8px, major every 80px */
+@utility hud-ruler {
+  background-image:
+    linear-gradient(to right, var(--color-muted) 1px, transparent 1px),
+    linear-gradient(to right, var(--color-border-strong) 1px, transparent 1px);
+  background-size: 80px 100%, 8px 50%;
+  background-position: 0 0, 0 100%;
+  background-repeat: repeat-x;
 }
 
-.text-gradient-warm {
-  background: linear-gradient(135deg, #f97316, #fbbf24);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: #0c0c0c; }
-::-webkit-scrollbar-thumb { background: rgba(234, 88, 12, 0.45); border-radius: 2px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(234, 88, 12, 0.75); }
-
-/* Disable heavy animations on mobile */
-@media (max-width: 768px) {
-  .animate-float {
-    animation: none;
-  }
-  .animate-pulse-glow {
-    animation: none;
-  }
-}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--color-border-strong); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-muted); }
 
 /* Animated filter: blur() is expensive on low-end phones; keep only the
    opacity/translate part of BlurFade below md. !important beats the inline

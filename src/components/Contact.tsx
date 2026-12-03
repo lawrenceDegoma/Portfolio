@@ -1,143 +1,91 @@
 "use client";
 
 import React from "react";
-import { Github, Linkedin, Mail, Send } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, FileText, Github, Linkedin, Mail } from "lucide-react";
 import { BlurFade } from "@/components/ui/blur-fade";
+import { Brackets, StatusDot } from "@/components/ui/hud";
+import { CONTAINER } from "@/components/ui/container";
+
+const EMAIL = "lawrencedegoma02@gmail.com";
 
 const LINKS = [
-	{
-		icon: <Github size={22} />,
-		label: "GitHub",
-		sublabel: "@lawrenceDegoma",
-		href: "https://github.com/lawrenceDegoma",
-		color: "hover:border-orange-500/50",
-		gradient: "from-zinc-600 to-stone-700",
-	},
-	{
-		icon: <Linkedin size={22} />,
-		label: "LinkedIn",
-		sublabel: "lawrencedegoma",
-		href: "https://www.linkedin.com/in/lawrencedegoma",
-		color: "hover:border-orange-400/50",
-		gradient: "from-blue-600 to-blue-800",
-	},
-	{
-		icon: <Mail size={22} />,
-		label: "Email",
-		sublabel: "lawrencedegoma02@gmail.com",
-		href: "mailto:lawrencedegoma02@gmail.com",
-		color: "hover:border-amber-500/50",
-		gradient: "from-orange-600 to-amber-700",
-	},
+	{ label: "GitHub", sublabel: "@lawrenceDegoma", href: "https://github.com/lawrenceDegoma", Icon: Github },
+	{ label: "LinkedIn", sublabel: "lawrencedegoma", href: "https://www.linkedin.com/in/lawrencedegoma", Icon: Linkedin },
+	{ label: "Email", sublabel: EMAIL, href: `mailto:${EMAIL}`, Icon: Mail },
+	{ label: "Resume", sublabel: "LawrenceDegomaResume.pdf", href: "/LawrenceDegomaResume.pdf", Icon: FileText },
 ];
 
 export default function Contact() {
 	return (
-		<section
-			id="contact"
-			className="py-32 px-6 relative overflow-hidden"
-		>
-			{/* Background */}
-			<div className="absolute inset-0 z-0">
-				<div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-orange-600/6 rounded-full blur-[120px]" />
-			</div>
-
-			<div className="max-w-4xl mx-auto relative z-10">
-				<BlurFade delay={0} inView className="text-center mb-16">
-				<p
-						className="text-orange-500 text-sm tracking-widest uppercase mb-4"
-						style={{ fontFamily: "var(--font-space-mono)" }}
-					>
-						{"// let's connect"}
-					</p>
-					<h2 className="text-5xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+		<section id="contact" aria-labelledby="contact-title" className="py-24 lg:py-28">
+			<div className={CONTAINER}>
+				<BlurFade inView className="mb-12 lg:mb-14">
+					<div className="flex items-center gap-4 font-mono text-xs uppercase tracking-[0.2em] text-accent">
+						<span className="shrink-0">
+							04 <span aria-hidden>{"//"}</span> Contact
+						</span>
+						<span aria-hidden className="h-px flex-1 bg-border" />
+					</div>
+					<h2 id="contact-title" className="mt-4 text-[clamp(2.5rem,8vw,4rem)] font-semibold leading-[1.02] tracking-tight text-text">
 						Let&apos;s Build
 						<br />
-						<span className="text-gradient">Something Great</span>
+						<span className="text-accent">Something Great</span>
 					</h2>
-					<p className="text-xl text-white/60 max-w-xl mx-auto leading-relaxed">
-						Whether you&apos;re looking to hire, collaborate, or just want to talk
-						about sharks — my inbox is always open.
+					<p className="mt-5 max-w-md leading-relaxed text-body">
+						Whether you&apos;re looking to hire, collaborate, or just want to talk about sharks — my inbox is always open.
 					</p>
 				</BlurFade>
 
-				{/* Big CTA */}
-				<BlurFade delay={0.15} inView>
-				<div
-					className="glass rounded-xl p-10 mb-8 text-center relative overflow-hidden"
-				>
-					<div className="absolute inset-0 bg-gradient-to-br from-orange-500/5 to-amber-500/5" />
-					<div className="relative">
-						<div aria-hidden className="text-5xl mb-6">👋</div>
-						<h3 className="text-2xl font-bold text-white mb-4">
-							Open to Opportunities
-						</h3>
-						<p className="text-white/60 mb-8 max-w-md mx-auto">
-							I&apos;m looking for a full-time software engineering role. If your team is
-							building something interesting, I&apos;d love to hear about it.
-						</p>
-						<a
-							href="mailto:lawrencedegoma02@gmail.com"
-							className="inline-flex items-center gap-3 px-8 py-4 rounded-md font-bold text-white text-lg transition-all duration-300 hover:scale-105 group"
-							style={{
-								background: "linear-gradient(135deg, #ea580c, #f97316)",
-							}}
-						>
-							<Send
-								size={18}
-								className="group-hover:translate-x-1 transition-transform"
-							/>
-							Say Hello
-						</a>
-					</div>
-				</div>
-				</BlurFade>
-
-				{/* Social links */}
-				<div className="grid md:grid-cols-3 gap-4 mb-16">
-					{LINKS.map((link, i) => (
-						<BlurFade key={i} delay={0.25 + i * 0.1} inView>
-						<a
-							href={link.href}
-							{...(!link.href.startsWith("mailto:") && { target: "_blank", rel: "noopener noreferrer" })}
-							className={`glass rounded-lg p-6 flex items-center gap-4 border border-white/5 ${link.color} hover:scale-[1.02] transition-all duration-300 group`}
-						>
-							<div
-								className={`p-3 rounded-md bg-gradient-to-br ${link.gradient} text-white flex-shrink-0`}
+				<div className="grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-6">
+					<BlurFade inView delay={0.1} className="h-full">
+						<div className="relative h-full border border-border bg-panel p-6 sm:p-9">
+							<Brackets />
+							<p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.15em] text-accent">
+								<StatusDot />
+								SYS.STATUS: Available
+							</p>
+							<h3 className="mt-4 text-2xl font-semibold text-text">Open to Opportunities</h3>
+							<p className="mt-4 max-w-lg text-sm leading-relaxed text-body">
+								I&apos;m looking for a full-time software engineering role. If your team is
+								building something interesting, I&apos;d love to hear about it.
+							</p>
+							<a
+								href={`mailto:${EMAIL}`}
+								className="mt-8 inline-flex max-w-full items-center gap-2 bg-accent px-4 py-3 font-mono text-xs font-medium text-bg transition-colors hover:bg-text"
 							>
-								{link.icon}
-							</div>
-							<div className="min-w-0">
-								<div className="font-bold text-white group-hover:text-orange-300 transition-colors">
-									{link.label}
-								</div>
-								<div className="text-white/55 text-xs mt-0.5 truncate" title={link.sublabel}>
-									{link.sublabel}
-								</div>
-							</div>
-						</a>
-						</BlurFade>
-					))}
-				</div>
+								<Mail size={14} aria-hidden className="shrink-0" />
+								<span className="truncate">{EMAIL}</span>
+								<ArrowRight size={14} aria-hidden className="shrink-0" />
+							</a>
+						</div>
+					</BlurFade>
 
-				{/* Footer */}
-				<BlurFade delay={0.5} inView className="text-center">
-					<div className="w-20 h-px bg-gradient-to-r from-transparent via-orange-500 to-transparent mx-auto mb-6" />
-					<p
-						className="text-white/55 text-sm"
-						style={{ fontFamily: "var(--font-space-mono)" }}
-					>
-						Designed &amp; Built by{" "}
-						<span className="text-orange-400">Lawrence Degoma</span> —{" "}
-						<span suppressHydrationWarning>{new Date().getFullYear()}</span>
-					</p>
-					<p
-						className="text-white/50 text-xs mt-2"
-						style={{ fontFamily: "var(--font-space-mono)" }}
-					>
-						Built with Next.js, Tailwind CSS, Framer Motion
-					</p>
-				</BlurFade>
+					<BlurFade inView delay={0.2}>
+						<ul className="flex flex-col gap-3">
+							{LINKS.map((link) => {
+								const isMail = link.href.startsWith("mailto:");
+								const isResume = link.href.endsWith(".pdf");
+								const Arrow = isResume ? ArrowDown : ArrowUpRight;
+								return (
+									<li key={link.label}>
+										<a
+											href={link.href}
+											{...(!isMail && { target: "_blank", rel: "noopener noreferrer" })}
+											className="group flex items-center gap-4 border border-border-strong bg-panel px-5 py-4 transition-colors hover:border-accent"
+										>
+											<link.Icon size={20} strokeWidth={1.75} aria-hidden className="shrink-0 text-muted transition-colors group-hover:text-accent group-focus-visible:text-accent" />
+											<span className="min-w-0 flex-1">
+												<span className="block font-medium text-text">{link.label}</span>
+												<span className="mt-1 block truncate font-mono text-[11px] text-muted">{link.sublabel}</span>
+											</span>
+											<Arrow size={16} aria-hidden className="shrink-0 text-accent" />
+										</a>
+									</li>
+								);
+							})}
+						</ul>
+					</BlurFade>
+				</div>
 			</div>
 		</section>
 	);

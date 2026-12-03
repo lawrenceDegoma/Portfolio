@@ -26,15 +26,15 @@ async function loadFont(family: string, weight: number, text: string) {
 export default async function OpengraphImage() {
 	const [photo, bold, regular, mono] = await Promise.all([
 		readFile(join(process.cwd(), "src/assets/og-photo.jpg")),
-		loadFont("Space Grotesk", 700, "LawrenceDegoma"),
-		loadFont("Space Grotesk", 400, TAGLINE),
-		loadFont("Space Mono", 400, "SOFTWARE ENGINEER · CSULB"),
+		loadFont("Geist", 600, "LawrenceDegoma"),
+		loadFont("Geist", 400, TAGLINE),
+		loadFont("JetBrains Mono", 400, "SOFTWARE ENGINEER · CSULB"),
 	]);
 	const photoSrc = `data:image/jpeg;base64,${photo.toString("base64")}`;
 
 	const fonts = [
-		bold && { name: "Grotesk", data: bold, weight: 700 as const },
-		regular && { name: "Grotesk", data: regular, weight: 400 as const },
+		bold && { name: "Geist", data: bold, weight: 600 as const },
+		regular && { name: "Geist", data: regular, weight: 400 as const },
 		mono && { name: "Mono", data: mono, weight: 400 as const },
 	].filter((f): f is NonNullable<typeof f> => Boolean(f));
 
@@ -48,37 +48,37 @@ export default async function OpengraphImage() {
 					alignItems: "center",
 					justifyContent: "space-between",
 					padding: "0 96px",
-					background: "#0c0c0c",
-					backgroundImage: "radial-gradient(circle at 78% 50%, rgba(234,88,12,0.22), transparent 55%)",
-					fontFamily: "Grotesk",
-					color: "#f5f5f5",
+					background: "#080D15",
+					fontFamily: "Geist",
+					color: "#EEF5FF",
 				}}
 			>
 				<div style={{ display: "flex", flexDirection: "column", maxWidth: 640 }}>
-					<div style={{ display: "flex", fontFamily: "Mono", fontSize: 24, letterSpacing: 4, color: "#f97316", marginBottom: 28 }}>
+					<div style={{ display: "flex", fontFamily: "Mono", fontSize: 24, letterSpacing: 4, color: "#6CC7FF", marginBottom: 28 }}>
 						SOFTWARE ENGINEER · CSULB
 					</div>
-					<div style={{ display: "flex", flexDirection: "column", fontSize: 108, fontWeight: 700, lineHeight: 0.95, letterSpacing: -3 }}>
-						<span style={{ color: "rgba(255,255,255,0.92)" }}>Lawrence</span>
-						<span style={{ color: "#f97316" }}>Degoma</span>
+					<div style={{ display: "flex", flexDirection: "column", fontSize: 108, fontWeight: 600, lineHeight: 0.95, letterSpacing: -4 }}>
+						<span>Lawrence</span>
+						<span>Degoma</span>
 					</div>
-					<div style={{ display: "flex", fontSize: 30, lineHeight: 1.4, color: "rgba(255,255,255,0.62)", marginTop: 36 }}>
+					<div style={{ display: "flex", width: 48, height: 3, background: "#6CC7FF", marginTop: 36 }} />
+					<div style={{ display: "flex", fontSize: 30, lineHeight: 1.4, color: "#C5D3E6", marginTop: 28 }}>
 						{TAGLINE}
 					</div>
 				</div>
 
-				<div
-					style={{
-						display: "flex",
-						width: 340,
-						height: 340,
-						borderRadius: 9999,
-						border: "4px solid rgba(234,88,12,0.6)",
-						boxShadow: "0 0 80px rgba(234,88,12,0.35)",
-						overflow: "hidden",
-					}}
-				>
-					<img src={photoSrc} alt="" width={340} height={453} style={{ objectFit: "cover", objectPosition: "top" }} />
+				<div style={{ display: "flex", position: "relative", padding: 10, border: "1px solid #22324A", background: "#0E1521" }}>
+					{[
+						{ top: -8, left: -8, borderTop: "2px solid #6CC7FF", borderLeft: "2px solid #6CC7FF" },
+						{ top: -8, right: -8, borderTop: "2px solid #6CC7FF", borderRight: "2px solid #6CC7FF" },
+						{ bottom: -8, left: -8, borderBottom: "2px solid #6CC7FF", borderLeft: "2px solid #6CC7FF" },
+						{ bottom: -8, right: -8, borderBottom: "2px solid #6CC7FF", borderRight: "2px solid #6CC7FF" },
+					].map((corner, i) => (
+						<div key={i} style={{ position: "absolute", width: 24, height: 24, ...corner }} />
+					))}
+					<div style={{ display: "flex", width: 300, height: 400, overflow: "hidden" }}>
+						<img src={photoSrc} alt="" width={300} height={400} style={{ objectFit: "cover", objectPosition: "top" }} />
+					</div>
 				</div>
 			</div>
 		),

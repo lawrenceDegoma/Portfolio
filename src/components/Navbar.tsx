@@ -3,26 +3,25 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { CONTAINER } from "@/components/ui/container";
 
 const NAV_LINKS = [
-	{ label: "About", href: "#about" },
-	{ label: "Projects", href: "#projects" },
-	{ label: "Life", href: "#life" },
-	{ label: "Contact", href: "#contact" },
+	{ index: "01", label: "About", href: "#about" },
+	{ index: "02", label: "Projects", href: "#projects" },
+	{ index: "03", label: "Life", href: "#life" },
+	{ index: "04", label: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {
-	const [scrolled, setScrolled] = useState(false);
 	const [open, setOpen] = useState(false);
 	const [active, setActive] = useState<string | null>(null);
 
-	// Scroll state + scroll-spy. Sections are lazy-loaded, so look them up on
-	// every (rAF-throttled) scroll instead of observing them once at mount.
+	// Scroll-spy. Sections are lazy-loaded, so look them up on every
+	// (rAF-throttled) scroll instead of observing them once at mount.
 	useEffect(() => {
 		let frame = 0;
 		const update = () => {
 			frame = 0;
-			setScrolled(window.scrollY > 50);
 			const line = window.innerHeight * 0.4;
 			let current: string | null = null;
 			for (const { href } of NAV_LINKS) {
@@ -55,62 +54,49 @@ export default function Navbar() {
 	}, [open]);
 
 	return (
-		<motion.nav
-			initial={{ y: -80, opacity: 0 }}
-			animate={{ y: 0, opacity: 1 }}
-			transition={{ duration: 0.6, delay: 0.1 }}
-			className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
-				scrolled ? "py-3 glass border-b border-white/5" : "py-6 bg-transparent"
-			}`}
-		>
-			<div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
-				{/* Logo */}
+		<nav aria-label="Primary" className="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur-sm">
+			<div className={`${CONTAINER} flex h-16 items-center justify-between`}>
 				<a
-					href="#"
+					href="#top"
 					aria-label="Lawrence Degoma, back to top"
-					className="py-2 text-lg font-bold tracking-tight"
-					style={{ fontFamily: "var(--font-space-grotesk)" }}
+					className="flex items-center gap-3 py-2 font-mono text-xs font-medium uppercase tracking-[0.2em] text-text"
 				>
-					<span className="text-gradient">LD</span>
-					<span
-						className="text-white/55 text-xs ml-2"
-						style={{ fontFamily: "var(--font-space-mono)" }}
-					>
-						<span suppressHydrationWarning>v{new Date().getFullYear()}</span>
-					</span>
+					<span aria-hidden className="size-2 rotate-45 bg-accent-2" />
+					Lawrence Degoma
 				</a>
 
 				{/* Desktop nav */}
-				<div className="hidden md:flex items-center gap-8">
-					{NAV_LINKS.map((link) => {
-						const isActive = active === link.href;
-						return (
-							<a
-								key={link.label}
-								href={link.href}
-								aria-current={isActive ? "location" : undefined}
-								className={`py-3 text-sm font-medium transition-colors duration-200 relative group ${
-									isActive ? "text-white" : "text-white/60 hover:text-white"
-								}`}
-							>
-								{isActive && (
-									<motion.span
-										layoutId="nav-active"
-										aria-hidden
-										transition={{ type: "spring", stiffness: 420, damping: 36 }}
-										className="absolute -inset-x-3 inset-y-1.5 -z-10 rounded-md bg-white/[0.07] ring-1 ring-white/10"
-									/>
-								)}
-								{link.label}
-								{!isActive && (
-									<span aria-hidden className="absolute bottom-2.5 left-0 w-0 h-px bg-orange-500 group-hover:w-full transition-all duration-300" />
-								)}
-							</a>
-						);
-					})}
+				<div className="hidden items-center gap-7 md:flex">
+					<ul className="flex items-center gap-6">
+						{NAV_LINKS.map((link) => {
+							const isActive = active === link.href;
+							return (
+								<li key={link.href}>
+									<a
+										href={link.href}
+										aria-current={isActive ? "location" : undefined}
+										className={`relative flex items-center gap-2 py-3 font-mono text-xs transition-colors ${
+											isActive ? "text-text" : "text-muted hover:text-text"
+										}`}
+									>
+										<span className="text-accent">{link.index}</span>
+										{link.label}
+										{isActive && (
+											<motion.span
+												layoutId="nav-active"
+												aria-hidden
+												transition={{ type: "spring", stiffness: 420, damping: 36 }}
+												className="absolute inset-x-0 bottom-1.5 h-px bg-accent"
+											/>
+										)}
+									</a>
+								</li>
+							);
+						})}
+					</ul>
 					<a
-						href="mailto:lawrencedegoma02@gmail.com"
-						className="px-5 py-2.5 rounded-md font-semibold text-sm text-white glass border border-white/10 hover:border-orange-500/50 transition-all duration-300 hover:scale-105"
+						href="#contact"
+						className="border border-accent px-3.5 py-2 font-mono text-xs text-accent transition-colors hover:bg-accent hover:text-bg"
 					>
 						Hire Me
 					</a>
@@ -122,10 +108,10 @@ export default function Navbar() {
 					aria-label={open ? "Close menu" : "Open menu"}
 					aria-expanded={open}
 					aria-controls="mobile-menu"
-					className="md:hidden -mr-2 p-3 text-white/70 hover:text-white transition-colors"
+					className="-mr-1 flex size-11 items-center justify-center border border-border-strong text-text transition-colors hover:border-accent hover:text-accent md:hidden"
 					onClick={() => setOpen(!open)}
 				>
-					{open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
+					{open ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
 				</button>
 			</div>
 
@@ -137,37 +123,34 @@ export default function Navbar() {
 						animate={{ opacity: 1, height: "auto" }}
 						exit={{ opacity: 0, height: 0 }}
 						id="mobile-menu"
-						className="md:hidden border-t border-white/5 overflow-hidden"
-						style={{
-							background: "rgba(12,12,12,0.97)",
-							backdropFilter: "blur(20px)",
-						}}
+						className="overflow-hidden border-t border-border bg-bg md:hidden"
 					>
-						<div className="px-6 py-4">
+						<ul className={`${CONTAINER} py-3`}>
 							{NAV_LINKS.map((link) => {
 								const isActive = active === link.href;
 								return (
-									<a
-										key={link.label}
-										href={link.href}
-										aria-current={isActive ? "location" : undefined}
-										onClick={() => setOpen(false)}
-										className={`relative block py-3 text-base font-medium transition-colors ${
-											isActive ? "text-white" : "text-white/70 hover:text-white"
-										}`}
-									>
-										<span
-											aria-hidden
-											className={`absolute -left-3 top-1/2 -translate-y-1/2 h-4 w-0.5 rounded-full transition-colors ${isActive ? "bg-orange-500" : "bg-transparent"}`}
-										/>
-										{link.label}
-									</a>
+									<li key={link.href}>
+										<a
+											href={link.href}
+											aria-current={isActive ? "location" : undefined}
+											onClick={() => setOpen(false)}
+											className={`flex items-center gap-3 border-b border-border py-3.5 font-mono text-sm transition-colors ${
+												isActive ? "text-text" : "text-muted hover:text-text"
+											}`}
+										>
+											<span className="text-accent">{link.index}</span>
+											{link.label}
+											{isActive && <span aria-hidden className="ml-auto h-px w-6 bg-accent" />}
+										</a>
+									</li>
 								);
 							})}
+						</ul>
+						<div className={`${CONTAINER} pb-5 pt-2`}>
 							<a
-								href="mailto:lawrencedegoma02@gmail.com"
+								href="#contact"
 								onClick={() => setOpen(false)}
-								className="mt-3 inline-flex px-5 py-3 rounded-md font-semibold text-sm text-white glass border border-white/10"
+								className="inline-flex border border-accent px-4 py-3 font-mono text-sm text-accent"
 							>
 								Hire Me
 							</a>
@@ -175,6 +158,6 @@ export default function Navbar() {
 					</motion.div>
 				)}
 			</AnimatePresence>
-		</motion.nav>
+		</nav>
 	);
 }
