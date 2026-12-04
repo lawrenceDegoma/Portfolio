@@ -31,7 +31,7 @@ function Portrait() {
 					fill
 					sizes="(max-width: 400px) calc(100vw - 66px), (max-width: 1023px) 322px, (max-width: 1535px) 402px, 462px"
 					className="object-cover object-top"
-					priority
+					preload
 				/>
 				{RETICLE.map((pos) => (
 					<span key={pos} aria-hidden className={`absolute size-5 border-accent/80 ${pos}`} />
