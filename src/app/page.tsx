@@ -9,7 +9,7 @@ const Navbar = dynamic(() => import("@/components/Navbar"));
 const About = dynamic(() => import("@/components/About"), {
 	loading: () => <div className="py-32" />,
 });
-const Projects = dynamic(() => import("@/components/ProjectsNew"), {
+const Projects = dynamic(() => import("@/components/projects/Projects"), {
 	loading: () => <div className="py-32" />,
 });
 const Life = dynamic(() => import("@/components/Life"), {

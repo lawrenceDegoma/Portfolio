@@ -1,0 +1,466 @@
+/* ---------- Desktop: the section pins and scrolling spins the spiral ---------- */
+.sec {
+  position: relative;
+  height: calc(100vh + var(--steps, 6) * 55vh);
+}
+.stage {
+  position: sticky;
+  top: 4rem; /* below the sticky navbar */
+  height: calc(100vh - 4rem);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+}
+.scene {
+  position: relative;
+  height: 100%;
+  order: 2;
+  overflow: hidden;
+  perspective: 1400px;
+  perspective-origin: 50% 45%;
+  outline: none;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.scene:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+.helix {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-style: preserve-3d;
+}
+.spine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(transparent, var(--color-border) 20%, var(--color-border) 80%, transparent);
+}
+
+/* Arc-reactor rings behind the front panel, slowly counter-rotating */
+.rings {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 760px;
+  height: 760px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0.55;
+}
+.rings svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .r1 {
+    animation: rot 60s linear infinite;
+  }
+  .r2 {
+    animation: rot 38s linear infinite reverse;
+  }
+  .r3 {
+    animation: rot 90s linear infinite;
+  }
+}
+@keyframes rot {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Cards ---------- */
+.card {
+  position: absolute;
+  width: 380px;
+  left: -190px;
+  top: -150px;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  cursor: pointer;
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  transition: border-color 0.3s;
+}
+.media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-deep);
+}
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.meta b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.meta span {
+  flex-shrink: 0;
+}
+.feat .meta span {
+  color: var(--color-accent-2);
+}
+.active {
+  border-color: var(--color-accent);
+  box-shadow:
+    0 0 0 1px var(--color-accent),
+    0 30px 80px -20px rgb(108 199 255 / 0.4);
+}
+
+/* Holographic treatment on the locked-on card: scanlines, a one-shot scan
+   sweep, reticle corners and a lock label */
+.media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: repeating-linear-gradient(0deg, rgb(108 199 255 / 0.07) 0 1px, transparent 1px 3px);
+}
+.active .media::before {
+  opacity: 1;
+}
+.media::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -30%;
+  height: 30%;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(180deg, transparent, rgb(108 199 255 / 0.28), transparent);
+}
+.ret {
+  position: absolute;
+  inset: 8px;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    inset 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ret i {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--color-accent);
+}
+.ret i:nth-child(1) {
+  left: 0;
+  top: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+.ret i:nth-child(2) {
+  right: 0;
+  top: 0;
+  border-left: 0;
+  border-bottom: 0;
+}
+.ret i:nth-child(3) {
+  left: 0;
+  bottom: 0;
+  border-right: 0;
+  border-top: 0;
+}
+.ret i:nth-child(4) {
+  right: 0;
+  bottom: 0;
+  border-left: 0;
+  border-top: 0;
+}
+.ret span {
+  position: absolute;
+  left: 20px;
+  top: 4px;
+  padding: 2px 5px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--color-accent);
+  background: rgb(4 7 12 / 0.7);
+}
+.active .ret {
+  opacity: 1;
+  inset: 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .active .media::after {
+    animation: sweep 1.1s 0.05s ease-out;
+  }
+  .helix .active {
+    animation: flicker 0.5s steps(1);
+  }
+}
+@keyframes sweep {
+  0% {
+    top: -30%;
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+@keyframes flicker {
+  0%,
+  30%,
+  60% {
+    opacity: 1;
+  }
+  15%,
+  45% {
+    opacity: 0.72;
+  }
+}
+
+/* ---------- Readout ---------- */
+.readout {
+  position: relative;
+  z-index: 2;
+  order: 1;
+  padding-right: 24px;
+}
+.sys {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.count {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.big {
+  font-family: var(--font-mono);
+  font-size: 56px;
+  line-height: 1;
+  color: var(--color-accent);
+  text-shadow: 0 0 24px rgb(108 199 255 / 0.35);
+}
+.title {
+  margin: 18px 0 10px;
+  color: var(--color-text);
+  font-size: clamp(30px, 3.4vw, 52px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.tag {
+  max-width: 46ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-body);
+}
+.chips {
+  margin: 18px 0 22px;
+}
+.index {
+  margin-top: 34px;
+  display: grid;
+  gap: 2px;
+}
+.index button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 44px 1fr auto;
+  gap: 10px;
+  padding: 6px 8px;
+  border-left: 2px solid transparent;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-muted);
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.index button:hover {
+  color: var(--color-text);
+}
+.index button[aria-current="true"] {
+  color: var(--color-text);
+  border-left-color: var(--color-accent);
+  background: rgb(108 199 255 / 0.06);
+}
+.ticks {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  display: grid;
+  gap: 10px;
+  transform: translateY(-50%);
+}
+.ticks i {
+  display: block;
+  width: 14px;
+  height: 1px;
+  background: var(--color-border-strong);
+  transition:
+    width 0.3s,
+    background 0.3s;
+}
+.ticks i.on {
+  width: 28px;
+  background: var(--color-accent);
+}
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.strip,
+.swipeHint {
+  display: none;
+}
+
+/* ---------- Phones: no pinning. Swipe spins one project at a time; vertical scrolling passes through ---------- */
+@media (max-width: 900px) {
+  .sec {
+    height: auto;
+  }
+  .stage {
+    position: static;
+    height: auto;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .scene {
+    order: 1;
+    height: 300px;
+    perspective: 900px;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+  .dragging {
+    cursor: grabbing;
+  }
+  .card {
+    width: min(264px, calc(100vw - 104px));
+    left: calc(min(264px, calc(100vw - 104px)) / -2);
+    top: -118px;
+  }
+  .rings {
+    width: 420px;
+    height: 420px;
+  }
+  .strip {
+    order: 2;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin: 6px 0 18px;
+  }
+  .strip button {
+    padding: 10px 0 8px;
+    border-bottom: 2px solid var(--color-border);
+    cursor: pointer;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-muted);
+  }
+  .strip button[aria-current="true"] {
+    color: var(--color-text);
+    border-bottom-color: var(--color-accent);
+  }
+  .strip button::after {
+    content: "·";
+    display: block;
+    margin-top: 2px;
+    font-size: 8px;
+    color: transparent;
+  }
+  .strip button.featured::after {
+    content: "★";
+    color: var(--color-accent-2);
+  }
+  .readout {
+    order: 3;
+    padding: 0 0 8px;
+  }
+  .sys {
+    margin-bottom: 8px;
+  }
+  .big {
+    font-size: 30px;
+  }
+  .title {
+    margin: 6px 0;
+    font-size: 28px;
+  }
+  .tag {
+    font-size: 15px;
+  }
+  .chips {
+    margin: 12px 0 16px;
+  }
+  .chips li:nth-child(n + 5) {
+    display: none;
+  }
+  .index,
+  .ticks,
+  .hint {
+    display: none;
+  }
+  .swipeHint {
+    display: block;
+    margin: 20px 0 0;
+    text-align: center;
+  }
+}
+
+/* ---------- Reduced motion: no spinning; a calm grid of cards instead ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.grid .card {
+  position: relative;
+  width: auto;
+  left: auto;
+  top: auto;
+  text-align: left;
+}
