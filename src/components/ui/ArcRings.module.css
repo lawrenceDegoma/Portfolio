@@ -1,0 +1,25 @@
+.rings {
+  pointer-events: none;
+}
+.rings svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .r1 {
+    animation: rot 60s linear infinite;
+  }
+  .r2 {
+    animation: rot 38s linear infinite reverse;
+  }
+  .r3 {
+    animation: rot 90s linear infinite;
+  }
+}
+@keyframes rot {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -12,7 +12,7 @@ const About = dynamic(() => import("@/components/About"), {
 const Projects = dynamic(() => import("@/components/projects/Projects"), {
 	loading: () => <div className="py-32" />,
 });
-const Life = dynamic(() => import("@/components/Life"), {
+const Life = dynamic(() => import("@/components/life/Life"), {
 	loading: () => <div className="py-32" />,
 });
 const Contact = dynamic(() => import("@/components/Contact"), {

@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
+import { ArcRings } from "@/components/ui/ArcRings";
+import { decodeText } from "@/components/ui/decode";
 import { StatusDot } from "@/components/ui/hud";
 import { CONTAINER } from "@/components/ui/container";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
@@ -21,42 +23,8 @@ const PX_PER_STEP = 110;
 /** Phones only render the front card and its two neighbours */
 const PHONE_RANGE = 1.6;
 
-const GLYPHS = "▖▘▝▗▚▞█░▒01<>/\\";
-
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(" ");
-
-// Tick marks around the outer ring
-const RING_TICKS = Array.from({ length: 60 }, (_, i) => {
-  const a = (i * 6 * Math.PI) / 180;
-  const r1 = i % 5 ? 45.5 : 44;
-  const r2 = 47;
-  const f = (n: number) => +n.toFixed(2);
-  return { x1: f(50 + r1 * Math.sin(a)), y1: f(50 - r1 * Math.cos(a)), x2: f(50 + r2 * Math.sin(a)), y2: f(50 - r2 * Math.cos(a)) };
-});
-
-function Rings() {
-  return (
-    <div className={styles.rings} aria-hidden>
-      <svg className={styles.r1} viewBox="0 0 100 100">
-        <circle cx="50" cy="50" r="48" fill="none" stroke="#22324A" strokeWidth=".25" strokeDasharray="1 2" />
-        <path d="M50 2a48 48 0 0 1 34 14" fill="none" stroke="#6CC7FF" strokeWidth=".5" opacity=".6" />
-      </svg>
-      <svg className={styles.r2} viewBox="0 0 100 100">
-        <circle cx="50" cy="50" r="40" fill="none" stroke="#22324A" strokeWidth=".35" />
-        <path d="M50 10a40 40 0 0 1 0 80" fill="none" stroke="#6CC7FF" strokeWidth=".3" strokeDasharray=".6 1.4" opacity=".7" />
-        <circle cx="90" cy="50" r=".9" fill="#FFC857" />
-      </svg>
-      <svg className={styles.r3} viewBox="0 0 100 100">
-        <g stroke="#52688A" strokeWidth=".3">
-          {RING_TICKS.map((t, i) => (
-            <line key={i} {...t} />
-          ))}
-        </g>
-      </svg>
-    </div>
-  );
-}
 
 /** The card's visual: its first screenshot, or the generated HUD schematic. */
 function CardFace({ project, active }: { project: Project; active: boolean }) {
@@ -247,16 +215,7 @@ export default function Helix({ projects, onOpen }: { projects: Project[]; onOpe
       firstTitle.current = false;
       return;
     }
-    let f = 0;
-    const id = setInterval(() => {
-      f++;
-      el.textContent = [...text].map((ch, k) => (ch === " " || k < f * 1.6 ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0])).join("");
-      if (f * 1.6 >= text.length) clearInterval(id);
-    }, 28);
-    return () => {
-      clearInterval(id);
-      el.textContent = text;
-    };
+    return decodeText(el, text);
   }, [active, projects, reduce]);
 
   if (reduce) return <StaticGrid projects={projects} onOpen={onOpen} />;
@@ -338,7 +297,7 @@ export default function Helix({ projects, onOpen }: { projects: Project[]; onOpe
           aria-label="Project spiral. Use the arrow keys to rotate and Enter to open the front project."
           onKeyDown={onSceneKey}
         >
-          <Rings />
+          <ArcRings className={styles.rings} />
           <div className={styles.spine} aria-hidden />
           <div ref={helixRef} className={styles.helix} aria-hidden>
             {projects.map((q, i) => (
