@@ -6,7 +6,7 @@ import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
 
 const Navbar = dynamic(() => import("@/components/Navbar"));
-const About = dynamic(() => import("@/components/About"), {
+const About = dynamic(() => import("@/components/about/About"), {
 	loading: () => <div className="py-32" />,
 });
 const Projects = dynamic(() => import("@/components/projects/Projects"), {

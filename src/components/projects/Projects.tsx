@@ -7,7 +7,7 @@ import Image from "next/image";
 import { SectionHeader } from "@/components/ui/hud";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { CONTAINER } from "@/components/ui/container";
-import { PROJECTS, logNumber, type Project, type Screenshot } from "./data";
+import { OPEN_PROJECT_EVENT, PROJECTS, logNumber, type Project, type Screenshot } from "./data";
 import Helix from "./Helix";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -197,6 +197,16 @@ export default function Projects() {
   const sheet = !isDesktop;
 
   const close = () => setSelected(null);
+
+  // Other sections (the About loadout) can ask for a project's detail by title
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const project = PROJECTS.find((p) => p.title === (e as CustomEvent<string>).detail);
+      if (project) setSelected(project);
+    };
+    window.addEventListener(OPEN_PROJECT_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_PROJECT_EVENT, onOpen);
+  }, []);
 
   // While the modal is open: lock page scroll, focus the close button,
   // close on Escape, keep Tab inside the dialog, restore focus on close.

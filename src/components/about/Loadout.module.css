@@ -1,0 +1,219 @@
+.loadout {
+  padding: 22px 24px 18px;
+}
+
+/* ---------- Readout ---------- */
+.readout {
+  margin-top: 14px;
+  min-height: 92px;
+  padding: 10px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: 6px 14px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-deep);
+}
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--color-accent);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.open:hover {
+  color: var(--color-text);
+}
+
+/* ---------- Board: skills | wires | projects ---------- */
+.board {
+  position: relative;
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(56px, 0.55fr) minmax(0, 1fr);
+}
+.wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.wires path {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 1;
+  transition:
+    stroke 0.25s,
+    opacity 0.25s,
+    stroke-width 0.25s;
+}
+.wires path.wireOn {
+  stroke: var(--color-accent);
+  stroke-width: 1.4;
+}
+.wires path.wireDim {
+  opacity: 0.25;
+}
+.dot {
+  fill: var(--color-accent);
+  filter: drop-shadow(0 0 4px var(--color-accent));
+}
+
+.col {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+.projects {
+  grid-column: 3;
+  justify-content: space-around;
+}
+.group {
+  margin: 14px 0 6px;
+  text-align: right;
+}
+.group:first-child {
+  margin-top: 0;
+}
+
+/* Nodes: skills and projects, each with a port the wires plug into */
+.node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  color: var(--color-body);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s,
+    opacity 0.2s;
+}
+.node::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -4px;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg);
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.skill {
+  justify-content: flex-end;
+  text-align: right;
+}
+.skill::after {
+  left: auto;
+  right: -4px;
+}
+.projects .node {
+  padding: 8px 12px;
+}
+.count,
+.num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--color-muted);
+}
+
+.node:hover,
+.node.on {
+  color: var(--color-text);
+  border-color: var(--color-border);
+  background: rgb(108 199 255 / 0.05);
+}
+.node.on {
+  border-color: var(--color-accent);
+  background: rgb(108 199 255 / 0.1);
+}
+.node.lit {
+  color: var(--color-text);
+}
+.node:hover::after,
+.node.on::after,
+.node.lit::after {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 8px var(--color-accent);
+}
+.node.on .num,
+.node.lit .num {
+  color: var(--color-accent);
+}
+.node.dim {
+  opacity: 0.4;
+}
+.node.dim:focus-visible {
+  opacity: 1;
+}
+/* Skills with no project on the site: still listed, no wires */
+.none {
+  color: var(--color-muted);
+}
+.none::after {
+  border-style: dashed;
+}
+
+.short {
+  display: none;
+}
+
+/* ---------- Phones: same board, tighter, short labels ---------- */
+@media (max-width: 900px) {
+  .loadout {
+    margin: 0 -10px;
+    padding: 18px 14px 16px;
+  }
+  .readout {
+    min-height: 124px;
+  }
+  .open {
+    margin-left: 0;
+  }
+  .board {
+    grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr);
+  }
+  .node {
+    gap: 6px;
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  .projects .node {
+    padding: 7px 8px;
+  }
+  .num {
+    display: none;
+  }
+  .full {
+    display: none;
+  }
+  .short {
+    display: inline;
+  }
+}

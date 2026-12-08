@@ -31,6 +31,9 @@ export interface Project {
   cover: CoverKind;
 }
 
+/** Fire on window with a project title as `detail` to open that project's detail from elsewhere on the page */
+export const OPEN_PROJECT_EVENT = "portfolio:open-project";
+
 export const PROJECTS: Project[] = [
   {
     title: "SharkPark",
