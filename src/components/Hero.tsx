@@ -55,7 +55,7 @@ export default function Hero() {
 				{/* Readout row */}
 				<div className="flex flex-col gap-2 pt-6 font-mono text-[11px] uppercase tracking-[0.15em] text-muted sm:flex-row sm:items-center sm:justify-between">
 					<p>
-						33.7701° N, 118.1937° W <span aria-hidden className="mx-1.5">·</span> Long Beach, CA
+						34.1425° N, 118.2551° W <span aria-hidden className="mx-1.5">·</span> Glendale, CA
 					</p>
 					<p className="flex items-center gap-2">
 						<StatusDot />

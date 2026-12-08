@@ -8,7 +8,7 @@ export default function Footer() {
 					Designed &amp; Built by Lawrence Degoma <span aria-hidden>·</span>{" "}
 					<span suppressHydrationWarning>{new Date().getFullYear()}</span>
 				</p>
-				<p>33.7701° N, 118.1937° W</p>
+				<p>34.1425° N, 118.2551° W</p>
 				<p>Built with Next.js, Tailwind CSS, Framer Motion</p>
 			</div>
 		</footer>
