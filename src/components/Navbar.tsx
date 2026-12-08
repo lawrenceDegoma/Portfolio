@@ -38,7 +38,12 @@ export default function Navbar() {
 		update();
 		window.addEventListener("scroll", onScroll, { passive: true });
 		window.addEventListener("resize", onScroll);
+		// The page grows as lazy sections load in: without this, a page that was
+		// short on first check stays "at the bottom" and lights Contact at the top.
+		const ro = new ResizeObserver(onScroll);
+		ro.observe(document.body);
 		return () => {
+			ro.disconnect();
 			cancelAnimationFrame(frame);
 			window.removeEventListener("scroll", onScroll);
 			window.removeEventListener("resize", onScroll);

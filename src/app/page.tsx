@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { MotionConfig } from "framer-motion";
-import Hero from "@/components/Hero";
+import Hero from "@/components/hero/Hero";
 import Footer from "@/components/Footer";
 
 const Navbar = dynamic(() => import("@/components/Navbar"));

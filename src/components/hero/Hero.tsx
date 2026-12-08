@@ -1,10 +1,11 @@
 "use client";
 
-import React from "react";
-import Image from "next/image";
+import { useSyncExternalStore } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
-import { Brackets, StatusDot } from "@/components/ui/hud";
+import { StatusDot } from "@/components/ui/hud";
 import { CONTAINER } from "@/components/ui/container";
+import LockOn from "./LockOn";
+import styles from "./Hero.module.css";
 
 const SOCIALS = [
 	{ href: "https://github.com/lawrenceDegoma", label: "GitHub" },
@@ -12,50 +13,35 @@ const SOCIALS = [
 	{ href: "mailto:lawrencedegoma02@gmail.com", label: "Email" },
 ];
 
-/** Inner viewfinder corner ticks, inset over the photo */
-const RETICLE = [
-	"top-3 left-3 border-t border-l",
-	"top-3 right-3 border-t border-r",
-	"bottom-3 left-3 border-b border-l",
-	"bottom-3 right-3 border-b border-r",
-];
+const clockFormat = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit" });
+const subscribeClock = (onChange: () => void) => {
+	const id = setInterval(onChange, 15_000);
+	return () => clearInterval(id);
+};
 
-function Portrait() {
+/** Local time in Glendale. Empty on the server, so it never mismatches on hydration. */
+function GlendaleTime() {
+	const time = useSyncExternalStore(subscribeClock, () => clockFormat.format(new Date()), () => "");
+	if (!time) return null;
 	return (
-		<figure className="relative w-full max-w-[340px] border border-border bg-panel p-2 lg:max-w-[420px] 2xl:max-w-[480px]">
-			<Brackets lockOn />
-			<div className="relative aspect-[3/4] overflow-hidden bg-bg-deep">
-				<Image
-					src="/profile.webp"
-					alt="Lawrence Degoma"
-					fill
-					sizes="(max-width: 400px) calc(100vw - 66px), (max-width: 1023px) 322px, (max-width: 1535px) 402px, 462px"
-					className="object-cover object-top"
-					preload
-				/>
-				{RETICLE.map((pos) => (
-					<span key={pos} aria-hidden className={`absolute size-5 border-accent/80 ${pos}`} />
-				))}
-				{/* Center crosshair */}
-				<span aria-hidden className="absolute left-1/2 top-1/2 h-5 w-px -translate-x-1/2 -translate-y-1/2 bg-accent-2/80" />
-				<span aria-hidden className="absolute left-1/2 top-1/2 h-px w-5 -translate-x-1/2 -translate-y-1/2 bg-accent-2/80" />
-			</div>
-			<figcaption className="flex items-center justify-between gap-4 px-1 pb-0.5 pt-2.5 font-mono text-[10px] uppercase tracking-[0.15em] text-muted">
-				<span>Fig. 01 — Portrait</span>
-				<span>CS @ CSULB</span>
-			</figcaption>
-		</figure>
+		<>
+			<span aria-hidden className="mx-1.5">
+				·
+			</span>
+			<span>{time} PT</span>
+		</>
 	);
 }
 
 export default function Hero() {
 	return (
-		<section aria-labelledby="hero-title" className="border-b border-border">
-			<div className={CONTAINER}>
+		<section aria-labelledby="hero-title" className={`${styles.hero} border-b border-border`}>
+			<div className={`${CONTAINER} relative z-[1]`}>
 				{/* Readout row */}
 				<div className="flex flex-col gap-2 pt-6 font-mono text-[11px] uppercase tracking-[0.15em] text-muted sm:flex-row sm:items-center sm:justify-between">
 					<p>
 						34.1425° N, 118.2551° W <span aria-hidden className="mx-1.5">·</span> Glendale, CA
+						<GlendaleTime />
 					</p>
 					<p className="flex items-center gap-2">
 						<StatusDot />
@@ -65,7 +51,7 @@ export default function Hero() {
 
 				<div className="grid gap-12 pb-12 pt-12 lg:grid-cols-12 lg:items-center lg:gap-16 lg:pt-16 2xl:pb-16 2xl:pt-20">
 					{/* Text first in the DOM, so it also comes first on mobile */}
-					<div className="lg:col-span-7">
+					<div className="lg:col-span-6">
 						<p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
 							Software Engineer <span aria-hidden className="mx-1">{"//"}</span> CS @ CSULB
 						</p>
@@ -121,16 +107,20 @@ export default function Hero() {
 						</ul>
 					</div>
 
-					<div className="flex justify-center lg:col-span-5 lg:justify-end">
-						<Portrait />
+					<div className="lg:col-span-6">
+						<LockOn />
 					</div>
 				</div>
 
 				{/* Ruler */}
-				<div aria-hidden className="flex items-center gap-4 pb-6 font-mono text-[11px] uppercase tracking-[0.15em]">
-					<span className="text-accent">+</span>
-					<span className="hud-ruler h-3 flex-1" />
-					<span className="text-muted">SYS: Online</span>
+				<div className="flex items-center gap-4 pb-6 font-mono text-[11px] uppercase tracking-[0.15em]">
+					<span aria-hidden className="text-accent">
+						+
+					</span>
+					<span aria-hidden className="hud-ruler h-3 flex-1" />
+					<a href="#about" className="inline-flex items-center gap-2 py-2 text-muted transition-colors hover:text-accent">
+						Scroll <ArrowDown aria-hidden size={13} className={`${styles.cue} text-accent`} /> 01 About
+					</a>
 				</div>
 			</div>
 		</section>
