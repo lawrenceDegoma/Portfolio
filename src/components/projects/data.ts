@@ -47,6 +47,25 @@ export const PROJECTS: Project[] = [
     link: "https://sharkpark.app",
     logo: { src: "/projects/sharkpark/logo-ice.webp", width: 640, height: 304, wordmark: true },
     pips: ["28 lots", "Live occupancy", "No location data stored"],
+    // Captured on a local demo seed, so occupancy figures are illustrative, not live
+    screenshots: [
+      {
+        src: "/projects/sharkpark/map.webp",
+        alt: "SharkPark campus map with color-coded lots and shuttle routes, lot search results, and the lot filter sheet",
+        caption: "Map, search and filters · demo data",
+      },
+      {
+        src: "/projects/sharkpark/forecast.webp",
+        alt: "Lot E10 live occupancy with an hourly forecast, a Nearly Full forecast status, and the week view with nearby events",
+        caption: "Live occupancy and forecasts · demo data",
+      },
+      {
+        src: "/projects/sharkpark/lot.webp",
+        alt: "Lot detail with open spaces, permits and hours; the onboarding privacy screen; and CSULB SSO sign-in",
+        caption: "Lot details, privacy onboarding and SSO",
+      },
+      { src: "/projects/sharkpark/site.webp", alt: "The sharkpark.app marketing site: Find a spot before you leave" },
+    ],
   },
   {
     title: "Branch",
