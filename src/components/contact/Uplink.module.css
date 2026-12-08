@@ -1,0 +1,428 @@
+/* ---------- Layout: briefing left, uplink right (mirrors Projects and Life) ---------- */
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 40px;
+  align-items: center;
+}
+
+/* ---------- Briefing ---------- */
+.intents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.intents button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-body);
+  background: var(--color-panel);
+  border: 1px solid var(--color-border-strong);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background 0.2s;
+}
+.intents button:hover {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+.intents button[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+  background: rgb(108 199 255 / 0.1);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+.intents svg {
+  width: 15px;
+  height: 15px;
+  color: var(--color-accent);
+}
+.route {
+  margin-top: 16px;
+  min-height: 3.2em;
+  padding-left: 12px;
+  border-left: 1px solid var(--color-border);
+}
+
+/* ---------- Uplink scene ---------- */
+.scene {
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  background: radial-gradient(closest-side at 22% 50%, rgb(108 199 255 / 0.07), transparent 70%);
+}
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.45;
+  background-image: radial-gradient(rgb(82 104 138 / 0.35) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(closest-side at 30% 50%, #000, transparent);
+}
+
+/* Beams: user units are px (no viewBox), so paths use measured positions */
+.beams {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.beams path {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 1;
+  transition:
+    stroke 0.3s,
+    opacity 0.3s,
+    stroke-width 0.3s;
+}
+.beams path.lit {
+  stroke: var(--color-accent);
+  stroke-width: 1.4;
+}
+.beams path.onRoute {
+  stroke: var(--color-accent);
+  stroke-width: 1.4;
+  stroke-dasharray: 6 6;
+}
+.beams path.dim {
+  opacity: 0.35;
+}
+.dot {
+  fill: var(--color-accent);
+  filter: drop-shadow(0 0 4px var(--color-accent));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .beams path.onRoute {
+    animation: flow 1s linear infinite;
+  }
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
+/* Core: LD, with arc-reactor rings */
+.core {
+  position: absolute;
+  left: 18%;
+  top: 50%;
+  z-index: 2;
+  width: 76px;
+  height: 76px;
+  margin: -38px 0 0 -38px;
+}
+.rings {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 260px;
+  height: 260px;
+  margin: -130px 0 0 -130px;
+  opacity: 0.6;
+}
+.orb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid var(--color-accent);
+  background: radial-gradient(circle, rgb(108 199 255 / 0.35), rgb(108 199 255 / 0.06) 60%, var(--color-bg-deep));
+  box-shadow:
+    0 0 30px rgb(108 199 255 / 0.35),
+    inset 0 0 18px rgb(108 199 255 / 0.3);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-text);
+}
+.coreLabel {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin-top: 12px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* ---------- Channels: always visible, plainly labelled links ---------- */
+.channels {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(460px, 62%);
+}
+.ch {
+  position: relative;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-panel);
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    opacity 0.25s;
+}
+/* The port the beam plugs into */
+.ch::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg);
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+.ch > a {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px 16px 20px;
+}
+.ch > a:focus-visible {
+  outline-offset: 3px;
+}
+.ico {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-border);
+  color: var(--color-muted);
+  transition:
+    color 0.25s,
+    border-color 0.25s;
+}
+.ico svg {
+  width: 19px;
+  height: 19px;
+}
+.name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+.handle {
+  display: block;
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-muted);
+}
+.go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.go svg {
+  width: 15px;
+  height: 15px;
+}
+/* Suggested step, gold: the first one is filled */
+.pri {
+  padding: 2px 6px;
+  border: 1px solid rgb(255 200 87 / 0.45);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-accent-2);
+}
+.pri.first {
+  background: var(--color-accent-2);
+  border-color: var(--color-accent-2);
+  color: var(--color-bg);
+}
+
+.ch:hover,
+.ch.hot {
+  border-color: var(--color-accent);
+  box-shadow:
+    0 0 0 1px rgb(108 199 255 / 0.25),
+    0 0 28px rgb(108 199 255 / 0.12);
+}
+.ch:hover .ico,
+.ch.hot .ico,
+.ch.rec .ico {
+  color: var(--color-accent);
+  border-color: rgb(108 199 255 / 0.4);
+}
+.ch:hover::before,
+.ch.hot::before,
+.ch.rec::before {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 10px var(--color-accent);
+}
+.ch.rec {
+  border-color: var(--color-accent);
+}
+/* Off the suggested route: faded, but still a working link */
+.ch.later {
+  opacity: 0.55;
+}
+.ch.later:hover,
+.ch.later:focus-within {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .social {
+    animation: fade-in 0.35s ease-out;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Email has two actions: send (the card) and copy */
+.email > a {
+  padding-right: 112px;
+}
+.copy {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-body);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+.copy:hover {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+.copy svg {
+  width: 13px;
+  height: 13px;
+}
+.copy.copied {
+  color: var(--color-accent-2);
+  border-color: rgb(255 200 87 / 0.5);
+}
+
+/* ---------- Phones: briefing on top, channels as a list off one trunk line ---------- */
+@media (max-width: 900px) {
+  .contact {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .scene {
+    display: block;
+    min-height: 0;
+    padding: 64px 0 0 26px;
+    background: none;
+  }
+  .scene::before {
+    display: none;
+  }
+  .core {
+    left: 26px;
+    top: 0;
+    width: 48px;
+    height: 48px;
+    margin: 0 0 0 -24px;
+  }
+  .orb {
+    font-size: 12px;
+  }
+  .coreLabel {
+    left: 100%;
+    top: 50%;
+    margin: 0 0 0 14px;
+    transform: translateY(-50%);
+  }
+  .rings {
+    width: 120px;
+    height: 120px;
+    margin: -60px 0 0 -60px;
+  }
+  .channels {
+    width: auto;
+    margin-left: 22px;
+    gap: 12px;
+  }
+  .ch > a {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 14px 14px 14px 16px;
+  }
+  .ico {
+    width: 36px;
+    height: 36px;
+  }
+  .goLabel {
+    display: none;
+  }
+  .name {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    font-size: 16px;
+  }
+  .email > a {
+    grid-template-columns: 36px minmax(0, 1fr);
+    padding-right: 14px;
+    padding-bottom: 54px;
+  }
+  .email .handle {
+    font-size: 11px;
+  }
+  .copy {
+    top: auto;
+    right: auto;
+    bottom: 12px;
+    left: 64px;
+    transform: none;
+  }
+}

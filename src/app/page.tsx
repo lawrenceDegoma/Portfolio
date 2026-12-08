@@ -15,7 +15,7 @@ const Projects = dynamic(() => import("@/components/projects/Projects"), {
 const Life = dynamic(() => import("@/components/life/Life"), {
 	loading: () => <div className="py-32" />,
 });
-const Contact = dynamic(() => import("@/components/Contact"), {
+const Contact = dynamic(() => import("@/components/contact/Contact"), {
 	loading: () => <div className="py-32" />,
 });
 
