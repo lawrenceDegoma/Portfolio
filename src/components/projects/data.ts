@@ -73,7 +73,7 @@ export const PROJECTS: Project[] = [
     tagline: "Raspberry Pi camera monitor that watches my dog for possible seizure-like movement",
     description:
       "Vigil is an experimental, local-first camera monitor. A Raspberry Pi 3 B+ analyzes video from a camera module on the device and saves a short clip when sustained rhythmic movement triggers an incident. Continuous footage never leaves the Pi. Only clips from alerted incidents sync to private storage, where family members can review them through short-lived viewing links. The deployed unit sustained 15 fps with zero dropped frames over a 61-hour soak test. It's an experiment with no medical validation, meant to be used alongside human supervision.",
-    tech: ["Python", "Raspberry Pi", "Camera Module 3", "Supabase", "Edge Functions"],
+    tech: ["Python", "OpenCV", "Raspberry Pi", "Camera Module 3", "Supabase", "Edge Functions"],
     category: "Embedded",
     links: [{ label: "Vigil Alerts site", href: "https://lawrencedegoma.github.io/Vigil/" }],
     github: "https://github.com/lawrenceDegoma/Vigil",
